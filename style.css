@@ -1,0 +1,724 @@
+     /*
+        =================
+        GLOBAL STYLES
+        =================
+        */
+
+     .carousel-control-prev,
+     .carousel-control-next {
+         background-color: #000;
+         width: 117px;
+     }
+
+     body {
+         font-family: Arial, sans-serif;
+         margin: 0;
+         padding: 0;
+         opacity: 0;
+         transition: opacity 1.5s ease-in-out;
+         background-color: #000;
+     }
+
+     body.loaded {
+         opacity: 1;
+     }
+
+     /* Logo Text Styling */
+     .logo-container {
+         text-align: center;
+         margin-bottom: 20px;
+     }
+
+     .logo-text {
+         font-size: 1.6rem;
+         font-weight: bold;
+         color: #FFD700;
+         cursor: pointer;
+         text-transform: uppercase;
+         letter-spacing: 1px;
+     }
+
+     /* Vertical Navbar Styling */
+     .vertical-navbar {
+         position: fixed;
+         top: 0;
+         left: 0;
+         height: 100vh;
+         width: 250px;
+         background-color: #151616;
+         color: white;
+         padding: 20px;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         z-index: 999;
+     }
+
+     .vertical-navbar a {
+         color: white;
+         text-decoration: none;
+         padding: 10px 20px;
+         width: 100%;
+         margin: 10px 0;
+         text-align: center;
+         border-bottom: 1px solid #495057;
+         border-radius: 4px;
+         text-transform: uppercase;
+         letter-spacing: 1px;
+         font-weight: bold;
+     }
+
+     .vertical-navbar a:hover {
+         color: #FFD700;
+     }
+
+     /* Hide vertical navbar on MD screens and below */
+     @media (max-width: 767px) {
+         .vertical-navbar {
+             display: none;
+         }
+     }
+
+     .navbar {
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         z-index: 1050;
+     }
+
+     .navbar-brand {
+         font-size: 1.6rem;
+         font-weight: bold;
+         color: #FFD700;
+         cursor: pointer;
+         text-transform: uppercase;
+         letter-spacing: 1px;
+     }
+
+     .navbar-brand:hover {
+         color: #FFD700;
+     }
+
+     .navbar-collapse {
+         position: absolute;
+         top: 100%;
+         left: 0;
+         width: 100%;
+         z-index: 1000;
+     }
+
+     .navbar-dark .nav-link {
+         color: white;
+         text-decoration: none;
+         padding: 10px 20px;
+         width: 100%;
+         margin: 10px 0;
+         text-align: center;
+         border-bottom: 1px solid #495057;
+         border-radius: 4px;
+         text-transform: uppercase;
+         letter-spacing: 1px;
+         font-weight: bold;
+     }
+
+     .navbar-dark .nav-link:hover {
+         color: #FFD700;
+     }
+
+     .navbar-toggler:focus {
+         outline: none !important;
+         box-shadow: none !important;
+     }
+
+     /*
+        ====================
+        MAIN SECTION
+        ==================== 
+        */
+
+     /* Content area (should be full width when navbar is hidden) */
+     .main-content {
+         margin-left: 250px;
+     }
+
+     @media (max-width: 767px) {
+         .main-content {
+             margin-left: 0;
+         }
+     }
+
+     html {
+         scroll-behavior: smooth;
+     }
+
+     /*
+        ====================
+        HEADER SECTION
+        ====================
+        */
+     #homeSection {
+         min-height: 100vh;
+         overflow: hidden;
+         position: relative;
+     }
+
+     .carousel-item {
+         height: 100vh;
+         position: relative;
+         overflow: hidden;
+         z-index: 1;
+     }
+
+     .carousel-image {
+         width: 100%;
+         background-size: cover;
+         background-position: center;
+         background-attachment: fixed;
+     }
+
+     .carousel-caption {
+         position: absolute;
+         top: 50%;
+         left: 50%;
+         right: 5%;
+         transform: translate(-50%, -50%);
+         transform: translateY(-50%);
+         color: white;
+         text-align: left;
+         font-size: 2rem;
+         font-weight: bold;
+         max-width: 40%;
+     }
+
+     /* Name Styling */
+     .static-text {
+         font-family: 'Brush Script MT', cursive;
+         font-size: 3rem;
+         font-weight: bold;
+         color: #FFD700;
+         text-align: center;
+         line-height: 1.2;
+         text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+     }
+
+     .overlay {
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: rgba(0, 0, 0, 0.4);
+     }
+
+     /* For Mobile Screen */
+     @media (max-width: 767px) {
+         .carousel-caption {
+             max-width: 90%;
+             font-size: 1.5rem;
+             text-align: center;
+             left: 50%;
+             transform: translateX(-50%);
+         }
+
+         .static-text {
+             font-size: 1.8rem;
+             text-align: center;
+             line-height: 1.2;
+         }
+     }
+
+     /* 
+        ==================
+        ABOUT SECTION
+        ==================
+         */
+
+     .img-hover {
+         width: 434px;
+         height: 440px;
+         border-radius: 50%;
+         object-fit: cover;
+         border: 4px solid #9127f5;
+         transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+         margin-bottom: 20px;
+         cursor: pointer;
+     }
+
+     .img-hover:hover {
+         transform: scale(1.1);
+         box-shadow: 0px 10px 20px rgba(255, 215, 0, 0.6);
+     }
+
+     .about-btn {
+         margin-top: 15px;
+         padding: 15px 30px;
+         font-size: 1.2rem;
+         color: white;
+         border: none;
+         cursor: pointer;
+         position: relative;
+         overflow: hidden;
+         background: linear-gradient(45deg, #ff7f50, #ff4500);
+         transition: background 0.5s ease;
+         border-radius: 44px;
+     }
+
+     .about-btn::before {
+         content: '';
+         position: absolute;
+         width: 100%;
+         height: 100%;
+         background: linear-gradient(45deg, #ff4500, #ff7f50);
+         top: 0;
+         left: -100%;
+         transition: left 0.5s ease;
+     }
+
+     .about-btn:hover::before {
+         left: 0;
+     }
+
+     .about-btn span {
+         position: relative;
+         z-index: 2;
+     }
+
+
+
+     /* Floating animation */
+     @keyframes float {
+
+         0%,
+         100% {
+             transform: translateY(0);
+         }
+
+         50% {
+             transform: translateY(-20px);
+         }
+     }
+
+     .floating {
+         animation: float 6s ease-in-out infinite;
+     }
+
+     /* Bounce animation for scroll indicator */
+     @keyframes bounce {
+
+         0%,
+         20%,
+         50%,
+         80%,
+         100% {
+             transform: translateY(0);
+         }
+
+         40% {
+             transform: translateY(-10px);
+         }
+
+         60% {
+             transform: translateY(-5px);
+         }
+     }
+
+     .bounce {
+         animation: bounce 2s infinite;
+     }
+
+     /* Particles styling */
+     .particles {
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         z-index: 0;
+         pointer-events: none;
+         overflow: hidden;
+     }
+
+     .particle {
+         position: absolute;
+         background: rgba(255, 215, 0, 0.5);
+         border-radius: 50%;
+         pointer-events: none;
+         filter: blur(1px);
+     }
+
+
+     /*
+        ==================
+        Services Section
+        ==================
+        */
+     .service-card {
+         background: rgba(255, 255, 255, 0.1);
+         backdrop-filter: blur(10px);
+         border-radius: 15px;
+         border: 1px solid rgba(255, 255, 255, 0.2);
+         transition: all 0.3s ease;
+         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+         padding: 30px;
+         height: 100%;
+     }
+
+     .service-card:hover {
+         transform: translateY(-10px);
+         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+         border-color: rgba(255, 215, 0, 0.5);
+     }
+
+     .service-icon-container {
+         width: 80px;
+         height: 80px;
+         border-radius: 50%;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         margin: 0 auto 25px;
+         position: relative;
+     }
+
+     .service-icon-container i {
+         font-size: 2.2rem;
+     }
+
+     .service-badge {
+         position: absolute;
+         top: -10px;
+         right: -10px;
+         padding: 5px 12px;
+         border-radius: 20px;
+         font-size: 0.8rem;
+         font-weight: 600;
+         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+     }
+
+     .service-content h3 {
+         font-size: 1.5rem;
+         margin-bottom: 15px;
+         font-weight: 700;
+     }
+
+     .service-content p {
+         color: rgba(255, 255, 255, 0.8);
+         margin-bottom: 20px;
+         font-size: 1rem;
+         line-height: 1.6;
+     }
+
+     .service-tags {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 8px;
+         justify-content: center;
+     }
+
+     .service-tags span {
+         background: rgba(255, 255, 255, 0.1);
+         color: white;
+         padding: 4px 12px;
+         border-radius: 20px;
+         font-size: 0.8rem;
+         font-weight: 500;
+     }
+
+     /* Color Utilities */
+     .bg-pink {
+         background-color: #9c27b0 !important;
+     }
+
+     .text-pink {
+         color: #9c27b0 !important;
+     }
+
+     /* Responsive Adjustments */
+     @media (max-width: 768px) {
+         .service-card {
+             margin-bottom: 20px;
+         }
+
+         .service-content h3 {
+             font-size: 1.3rem;
+         }
+
+         .service-content p {
+             font-size: 0.95rem;
+         }
+     }
+
+     /*
+        ====================
+        PORTFOLIO SECTION
+        ====================
+        */
+     /* For Tab Buttons */
+     .tab-content,
+     .btn {
+         z-index: 2;
+         position: relative;
+     }
+
+     /* Initial state for animation */
+     .tab-pane .col-md-4 {
+         opacity: 0;
+         transform: translateX(100px);
+         /* Default animation starts from right */
+         transition: all 0.8s ease-in-out;
+     }
+
+     .tab-pane .col-md-4.animate-left {
+         transform: translateX(-100px);
+         /* Animation starts from left */
+     }
+
+     .tab-pane.fade.show .col-md-4 {
+         opacity: 1;
+         transform: translateX(0);
+         /* Final position */
+     }
+
+
+     .hero {
+         width: 100%;
+         height: 100vh;
+
+         position: relative;
+         overflow: hidden;
+     }
+
+     .hero::before {
+         content: "";
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: linear-gradient(45deg, #be2f50, #ff792b, #1e3c72, #2a5298);
+         background-size: 300% 300%;
+         animation: gradientAnimation 10s ease infinite;
+         z-index: -1;
+     }
+
+     @keyframes gradientAnimation {
+         0% {
+             background-position: 0% 50%;
+         }
+
+         50% {
+             background-position: 100% 50%;
+         }
+
+         100% {
+             background-position: 0% 50%;
+         }
+     }
+
+
+     @media (max-width: 768px) {
+         #portfolioSection {
+             height: auto;
+             padding-bottom: 20px;
+         }
+
+         #portfolioSection .row {
+             display: flex;
+             flex-wrap: wrap;
+             gap: 20px;
+         }
+
+     }
+
+     /*
+        ====================
+        TESTIMONIALS SECTION
+        ====================
+        */
+     /* Custom CSS for testimonials section */
+     .testimonial-card {
+         background: rgba(255, 255, 255, 0.1);
+         backdrop-filter: blur(10px);
+         border-radius: 15px;
+         border: 1px solid rgba(255, 255, 255, 0.2);
+         transition: all 0.3s ease;
+         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+     }
+
+     .testimonial-card:hover {
+         transform: translateY(-10px);
+         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+         border-color: rgba(255, 215, 0, 0.5);
+     }
+
+     .text-gold {
+         color: #FFD700;
+     }
+
+     .z-index-1 {
+         z-index: 1;
+     }
+
+     .testimonial-quote {
+         position: relative;
+     }
+
+     /* Responsive adjustments */
+     @media (max-width: 768px) {
+         .testimonial-card {
+             margin-bottom: 20px;
+         }
+     }
+
+     /*
+        ====================
+        CONTACT SECTION
+        ====================
+        */
+
+     /* Background Image for Contact Sections */
+     .contact-bg {
+         background-image: url('images/contact.jpg');
+         background-size: cover;
+         background-position: center;
+         background-attachment: fixed;
+         color: white;
+     }
+
+     .contact-bg .container {
+         background-color: rgba(0, 0, 0, 0.5);
+         padding: 2rem;
+         border-radius: 10px;
+     }
+
+     /* Arrow to Home Styling */
+     .arrow-link {
+         position: fixed;
+         bottom: 25px;
+         right: 15px;
+         text-decoration: none;
+         background-color: #0056b3;
+         color: #fff;
+         padding: 10px 15px;
+         border-radius: 50%;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+         z-index: 1000;
+         transition: all 0.3s ease;
+     }
+
+     .arrow-link:hover {
+         background-color: #003d7a;
+         transform: translateY(-5px);
+     }
+
+     /* Force placeholder text styles to apply */
+     input::placeholder,
+     textarea::placeholder {
+         font-weight: bold !important;
+         color: black !important;
+     }
+
+     .progress {
+         height: 5px;
+         background-color: #e9ecef;
+         overflow: hidden;
+         margin-bottom: 20px;
+     }
+
+     .progress-bar {
+         width: 0;
+         height: 100%;
+         background-color: rgb(145, 80, 0);
+     }
+
+     #element1,
+     #element2 {
+         color: #6cee70;
+         font-weight: bold;
+     }
+
+     /* New styles for enhanced sections */
+     .section-title {
+         position: relative;
+         display: inline-block;
+         margin-bottom: 30px;
+     }
+
+     .section-title::after {
+         content: '';
+         position: absolute;
+         bottom: -10px;
+         left: 50%;
+         transform: translateX(-50%);
+         width: 80px;
+         height: 3px;
+         background: #FFD700;
+     }
+
+     /* Floating animation */
+     @keyframes float {
+         0% {
+             transform: translateY(0px);
+         }
+
+         50% {
+             transform: translateY(-15px);
+         }
+
+         100% {
+             transform: translateY(0px);
+         }
+     }
+
+     .floating {
+         animation: float 3s ease-in-out infinite;
+     }
+
+
+     /* Scroll Down Indicator Styles */
+     .scroll-down {
+         position: absolute;
+         /* bottom: -30px; */
+         /* Distance from bottom */
+         left: 50%;
+         /* Center horizontally */
+         transform: translateX(-50%);
+         /* Precise centering */
+         color: white;
+         font-size: 1.5rem;
+         animation: bounce 2s infinite;
+         cursor: pointer;
+         z-index: 10;
+         background: rgba(255, 255, 255, 0.2);
+         width: 50px;
+         height: 50px;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         border-radius: 50%;
+         text-decoration: none;
+         transition: all 0.3s ease;
+     }
+
+     /* Bounce animation */
+     @keyframes bounce {
+
+         0%,
+         100% {
+             transform: translateY(0) translateX(-50%);
+         }
+
+         50% {
+             transform: translateY(-15px) translateX(-50%);
+         }
+     }
+
+     /* Hover effect */
+     .scroll-down:hover {
+         background: rgba(255, 255, 255, 0.3);
+         transform: translateY(-5px) translateX(-50%);
+     }
